@@ -1,0 +1,15 @@
+{
+  "name": "money-tracker-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-Stack Money & Expense Tracker (Kirana / Khata Book Style)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "backend": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend run dev",
+    "db:generate": "npm --prefix backend run prisma:generate",
+    "db:push": "npm --prefix backend run prisma:push",
+    "db:studio": "npm --prefix backend run prisma:studio"
+  },
+  "keywords": ["money-tracker", "expense-tracker", "khata-book", "kirana-store", "prisma", "react", "express"]
+}

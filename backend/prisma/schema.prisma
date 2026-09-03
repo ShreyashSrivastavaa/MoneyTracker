@@ -1,0 +1,48 @@
+// Prisma Schema for Money & Expense Tracker
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TransactionType {
+  PAID      // Cash Out / Diye / Kharcha
+  RECEIVED  // Cash In / Mile / Jama
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  password     String
+  name         String
+  businessName String?       @default("My Khata")
+  currency     String        @default("INR") // e.g. INR, USD
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions Transaction[]
+
+  @@map("users")
+}
+
+model Transaction {
+  id          String          @id @default(uuid())
+  userId      String
+  amount      Float
+  type        TransactionType // PAID or RECEIVED
+  category    String          @default("General") // e.g., Grocery, Customer Payment, Supplier, Rent, Bills, Salary, Other
+  description String?
+  date        DateTime        @default(now())
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, date])
+  @@index([userId, type])
+  @@map("transactions")
+}
